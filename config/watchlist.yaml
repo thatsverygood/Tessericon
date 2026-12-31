@@ -1,0 +1,40 @@
+version: 1
+timezone: Europe/Chisinau
+city_id: "MD:chisinau"
+mode: watchlist
+first_run: baseline
+keywords:
+  - [Tynda, Tynda Music, Тында, Тында Мьюзик]
+  - [BN Team, BN Team Orchestra, БН Тим, БН Тим Оркестра]
+  - [BN Orchestra, БН Оркестра]
+  - [Ne Prosto Orchestra, Neprosto Orchestra, Не Просто Оркестр, Непросто Оркестр]
+  - [Hans Zimmer, Hans Zimer, Ханс Циммер, Ганс Циммер]
+  - [Ludovico Einaudi, Людовико Эйнауди, Людовико Эинауди]
+  - [Vivaldi, Вивальди]
+  - [Sympho, Symphony, Simfonic, Simfonică, Симфония, Симфонический]
+exclude_keywords: []  # de exemplu [pentru copii, kids, для детей, conferință, club]
+sources:
+  iticket:     {enabled: true}
+  livetickets: {enabled: true}
+  afisha:      {enabled: true}
+  mticket:     {enabled: true}
+  fest:        {enabled: true}
+  cultural:    {enabled: true}
+  tynda:       {enabled: true}
+  bn_team:     {enabled: true}
+notifications:
+  early_announcements: true
+  first_ticket_link: true
+  extra_ticket_links: false
+  price_drop_percent: 10
+  sold_out: true
+  back_on_sale: true
+health:
+  failure_threshold: 3
+  alert_cooldown_hours: 24
+  heartbeat_weekday: sunday
+  heartbeat_local_time: "09:00"
+  maintenance_days: 30
+retention:
+  past_event_days: 90
+  unresolved_days: 30

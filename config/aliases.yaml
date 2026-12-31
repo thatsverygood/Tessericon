@@ -1,0 +1,12 @@
+cities:
+  "MD:chisinau": [Chișinău, Chişinău, Chisinau, Kishinev, Kishinyov, Кишинёв, Кишинев]
+venues:
+  sulac: [Palatul Național Nicolae Sulac, Palatul Național, Национальный дворец Nicolae Sulac, Национальный дворец имени Николая Сулака, Национальный дворец, National Palace Nicolae Sulac]
+  arena: [Arena Chișinău, Chisinau Arena, Кишинев Арена]
+  orga: [Sala cu Orgă, Organ Hall, Органный зал]
+  opera: [Teatrul Național de Operă și Balet Maria Bieșu, Teatrul Național de Operă și Balet Maria Bieșu din Chișinău]
+artists:
+  bn_team: [BNteam, BN Team, BN Team Orchestra, BN Orchestra, БН Тим Оркестра]
+  tynda: [Tynda, Tynda Music, Тында, Тында Мьюзик]
+programs:
+  world_classical: [A World of Classical Music, The World of Classical Music]

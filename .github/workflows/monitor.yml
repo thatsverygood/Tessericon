@@ -1,0 +1,137 @@
+name: Monitor
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Mod de rulare
+        type: choice
+        default: dry_run
+        options: [dry_run, bootstrap, live, test_telegram]
+      source:
+        description: O singură sursă este permisă doar în simulare
+        type: choice
+        default: all
+        options: [all, iticket, livetickets, afisha, mticket, fest, cultural, tynda, bn_team]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ inputs.mode == 'dry_run' && 'concert-monitor-dry' || 'concert-monitor-production' }}
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: src
+  MODE: ${{ inputs.mode || 'live' }}
+  SOURCE: ${{ inputs.source || 'all' }}
+
+jobs:
+  collect:
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (inputs.mode != 'live' && github.event_name == 'workflow_dispatch' || vars.MONITOR_ENABLED == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      revision: ${{ steps.checkout.outputs.commit }}
+      checksum: ${{ steps.export.outputs.checksum }}
+    steps:
+      - name: Reject invalid input
+        run: test "$MODE" = dry_run || test "$SOURCE" = all
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - if: env.MODE != 'test_telegram'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - if: env.MODE != 'test_telegram'
+        run: python -m pip install --require-hashes -r requirements.lock
+      - name: Install Chromium if needed
+        if: env.MODE != 'test_telegram' && (env.SOURCE == 'all' || env.SOURCE == 'iticket' || env.SOURCE == 'afisha' || env.SOURCE == 'mticket' || env.SOURCE == 'bn_team' || env.SOURCE == 'cultural')
+        run: python -m playwright install --with-deps --only-shell chromium
+      - name: Simulate without secrets
+        if: env.MODE == 'dry_run'
+        run: |
+          python -m tessericon --dry-run --source "$SOURCE"
+          git diff --exit-code -- state/seen_events.json
+      - id: export
+        if: env.MODE == 'live' || env.MODE == 'bootstrap'
+        run: |
+          python -m tessericon --export-batch "$RUNNER_TEMP/batch.json"
+          echo "checksum=$(sha256sum "$RUNNER_TEMP/batch.json" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - if: steps.export.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: observations-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/batch.json
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: collect
+    if: >-
+      needs.collect.result == 'success' && inputs.mode != 'dry_run' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (inputs.mode == 'bootstrap' || inputs.mode == 'test_telegram' || vars.MONITOR_ENABLED == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Reject stale observations
+        env:
+          PREVIOUS: ${{ needs.collect.outputs.revision }}
+        run: test "$(git rev-parse HEAD)" = "$PREVIOUS"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: python -m pip install --require-hashes -r requirements.lock
+      - if: env.MODE != 'test_telegram'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: observations-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/observations
+      - name: Verify integrity
+        if: env.MODE != 'test_telegram'
+        env:
+          CHECKSUM: ${{ needs.collect.outputs.checksum }}
+        run: test "$(sha256sum "$RUNNER_TEMP/observations/batch.json" | cut -d' ' -f1)" = "$CHECKSUM"
+      - name: Deliver and checkpoint locally
+        id: send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          case "$MODE" in
+            test_telegram) python -m tessericon --test-telegram ;;
+            bootstrap) python -m tessericon --apply-batch "$RUNNER_TEMP/observations/batch.json" --bootstrap ;;
+            live) python -m tessericon --apply-batch "$RUNNER_TEMP/observations/batch.json" ;;
+            *) exit 2 ;;
+          esac
+      - name: Commit changed state once, including pending retries
+        if: >-
+          !cancelled() && env.MODE != 'test_telegram' &&
+          (steps.send.outcome == 'success' || steps.send.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- state/seen_events.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update concert monitor state' -- state/seen_events.json
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:$GITHUB_REF"

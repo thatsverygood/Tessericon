@@ -1,0 +1,75 @@
+{
+  "active_rules_revision": 0,
+  "candidates": {},
+  "cursors": {},
+  "delivery_receipts": {},
+  "events": {},
+  "health": {
+    "afisha": {
+      "consecutive_failures": 0,
+      "last_alert_at": null,
+      "reason": null,
+      "result": "disabled",
+      "since": null
+    },
+    "bn_team": {
+      "consecutive_failures": 0,
+      "last_alert_at": null,
+      "reason": null,
+      "result": "disabled",
+      "since": null
+    },
+    "cultural": {
+      "consecutive_failures": 0,
+      "last_alert_at": null,
+      "reason": null,
+      "result": "disabled",
+      "since": null
+    },
+    "fest": {
+      "consecutive_failures": 0,
+      "last_alert_at": null,
+      "reason": null,
+      "result": "disabled",
+      "since": null
+    },
+    "iticket": {
+      "consecutive_failures": 0,
+      "last_alert_at": null,
+      "reason": null,
+      "result": "disabled",
+      "since": null
+    },
+    "livetickets": {
+      "consecutive_failures": 0,
+      "last_alert_at": null,
+      "reason": null,
+      "result": "disabled",
+      "since": null
+    },
+    "mticket": {
+      "consecutive_failures": 0,
+      "last_alert_at": null,
+      "reason": null,
+      "result": "disabled",
+      "since": null
+    },
+    "tynda": {
+      "consecutive_failures": 0,
+      "last_alert_at": null,
+      "reason": null,
+      "result": "disabled",
+      "since": null
+    }
+  },
+  "heartbeat": {
+    "last_maintenance_at": null,
+    "last_sent_at": null,
+    "last_slot": null
+  },
+  "initialized_sources": [],
+  "outbox": [],
+  "rules_fingerprint": "",
+  "schema_version": 1,
+  "timezone": "Europe/Chisinau"
+}
