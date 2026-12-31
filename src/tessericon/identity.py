@@ -36,11 +36,23 @@ def different(a, b):
 
 
 def strong(a, b):
+    if (
+        a.source == b.source
+        and a.source == "tynda"
+        and a.url == b.url
+        and a.url.split("/")[-1] not in ("taplink_ro", "taplink")
+    ):
+        return True
+    if (
+        a.source == b.source
+        and a.external_id
+        and a.external_id == b.external_id
+        and a.session_id == b.session_id
+    ):
+        return True
     if a.source == b.source and a.session_id and b.session_id:
         if a.session_id != b.session_id:
             return False
-        if a.external_id and a.external_id == b.external_id:
-            return True
     return (
         a.ref == b.ref
         and any([a.seller_url, b.seller_url, a.external_id and a.external_id == b.external_id])
@@ -102,6 +114,8 @@ def group(items, events):
         if x.date:
             by_day[x.date].add(k)
         by_ref[x.ref].add(k)
+        if x.source == "tynda":
+            by_ref[x.url].add(k)
         if x.external_id:
             by_ref[ref_key(x)].add(k)
 
@@ -110,9 +124,20 @@ def group(items, events):
             index(key, x)
     for item in sorted(
         items,
-        key=lambda o: (not o.date, not o.time, o.source, o.url, str(o.date), o.time or "", o.title),
+        key=lambda o: (
+            o.url not in by_ref and o.ref not in by_ref and ref_key(o) not in by_ref,
+            not o.date,
+            not o.time,
+            o.source,
+            o.url,
+            str(o.date),
+            o.time or "",
+            o.title,
+        ),
     ):
         candidates = by_day[item.date] | by_ref[item.ref] | by_ref[ref_key(item)]
+        if item.source == "tynda":
+            candidates |= by_ref[item.url]
         ranks = []
         for key in sorted(candidates):
             now = groups.get(key, [])

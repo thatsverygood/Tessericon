@@ -94,3 +94,32 @@ async def test_isolation_and_disabled(monkeypatch, cfg):
 def test_challenge():
     with pytest.raises(FetchError):
         guard("<title>Just a moment...</title>")
+
+
+def test_archive_detection():
+    from tessericon.browser import in_archive
+
+    past = [f"2026-10-{i:02d}" for i in range(14, 6, -1)]
+    assert in_archive(past, "2027-01-01")
+    assert not in_archive(past, "2026-10-10")
+    assert not in_archive(list(reversed(past)), "2027-01-01")
+
+
+def test_next_data_references():
+    from tessericon.adapters.afisha import resolve
+
+    rows = [{"sessions": [{"place": {"title": "Sala cu Orgă"}}]}]
+    assert resolve("$2e:props:initialData:events:0:sessions:0:place", rows) == {
+        "title": "Sala cu Orgă"
+    }
+
+
+def test_program_only_contains_matched_terms(cfg):
+    from tessericon.extract import detail, soup
+
+    doc = soup(
+        '<script type="application/ld+json">{"@type":"MusicEvent","name":"Orchestra","description":"Contact private@invalid.test and Hans Zimmer"}</script>'
+    )
+    item = next(detail(doc, "https://iticket.md/event/one", "iticket", keywords=cfg.keywords))
+    assert item.program == "Hans Zimmer"
+    assert "private@" not in item.model_dump_json()

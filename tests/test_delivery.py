@@ -80,3 +80,59 @@ async def test_block():
     async with Client({"iticket"}) as c:
         with pytest.raises(FetchError, match="blocked_403"):
             await c.get("https://iticket.md/events")
+
+
+async def test_export_and_apply_once(cfg, monkeypatch, tmp_path):
+    from tessericon import __main__ as cli
+    from tessericon import state
+    from tessericon.pipeline import collect
+
+    file = tmp_path / "state.json"
+    snapshot = tmp_path / "batch.json"
+    state.save(state.initial(), file)
+    batch = await collect(cfg, state.initial(), fixtures=True, at=START)
+    monkeypatch.setattr(cli, "load_config", lambda: cfg)
+    monkeypatch.setattr(cli, "load", lambda: state.load(file))
+    monkeypatch.setattr(cli, "collect", AsyncMock(return_value=batch))
+    writes = []
+
+    def save_once(s):
+        writes.append(state.save(s, file))
+
+    monkeypatch.setattr(cli, "save", save_once)
+    sender = AsyncMock()
+    sender.send.return_value = None
+    monkeypatch.setattr(cli, "Telegram", lambda: sender)
+    assert await cli.run(cli.args(["--export-batch", str(snapshot)])) == 0
+    assert not writes
+    sender.send.assert_not_called()
+    assert await cli.run(cli.args(["--apply-batch", str(snapshot), "--bootstrap"])) == 0
+    assert writes == [True] and len(state.load(file).delivery_receipts) == 1
+    assert await cli.run(cli.args(["--apply-batch", str(snapshot), "--bootstrap"])) == 2
+    assert await cli.run(cli.args(["--apply-batch", str(snapshot)])) == 0
+    assert sender.send.await_count == 1
+    assert writes == [True, False]
+
+
+async def test_lost_response_stays_pending(cfg, monkeypatch):
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "private_dummy")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "123987654")
+    with respx.mock:
+        respx.post("https://api.telegram.org/botprivate_dummy/sendMessage").mock(
+            side_effect=httpx.ReadTimeout("timeout")
+        )
+        state = cycle(cfg, [show()])
+        assert not await deliver(state, Telegram().send, START, 0)
+        assert state.outbox[0].attempts == 1
+        assert not state.delivery_receipts
+
+
+async def test_batched_receipts(cfg):
+    cfg.first_run = "notify_existing"
+    rows = [show(title=f"Hans Zimmer {i}", url=f"https://iticket.md/event/{i}") for i in range(14)]
+    s = cycle(cfg, rows)
+    sender = AsyncMock(return_value=None)
+    assert await deliver(s, sender, START, 0)
+    assert sender.await_count == 4
+    assert len(s.delivery_receipts) == 15
+    assert not s.outbox

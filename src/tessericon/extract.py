@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from defusedxml import ElementTree
 
 from .models import Observation
-from .normalize import availability, city_name, money, price, status, when
+from .normalize import availability, city_name, has, money, price, status, when
 from .urls import public_url
 
 
@@ -81,7 +81,7 @@ def first(x):
     return (x[0] if x else {}) if isinstance(x, list) else x or {}
 
 
-def detail(doc, url, source, city=None, external_id=None):
+def detail(doc, url, source, city=None, external_id=None, keywords=()):
     artist = txt(doc.select_one("a.artist-card, a[href*='/artist/'].artist"))
     for data in json_events(doc):
         loc = first(data.get("location"))
@@ -106,14 +106,8 @@ def detail(doc, url, source, city=None, external_id=None):
         st = txt(doc.select_one(".event-status,.status,.event-badge,[data-event-status]"))
         link = public_url(url)
         desc = txt(soup(data.get("description") or ""))
-        snippet = next(
-            (
-                line.strip()
-                for line in re.split(r"[.!?\n]", desc)
-                if 6 < len(line.strip()) <= 180 and not re.search(r"[@+\d]|https?:", line)
-            ),
-            None,
-        )
+        # Keep only matched public terms, never copy descriptions or contacts to the artifact.
+        snippet = " / ".join(group[0] for group in keywords if has(desc, group))[:300] or None
         yield Observation(
             title=title,
             artist=artist or (name if name != title else None),

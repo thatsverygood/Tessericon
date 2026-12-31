@@ -51,6 +51,7 @@ class Adapter(ABC):
         self.known = set(known)
         self.result = SourceResult(source=self.source)
         self.valid_empty = False
+        self.recheck = []
 
     def warn(self, code, required=False):
         if code not in self.result.warnings:
@@ -96,7 +97,7 @@ class Adapter(ABC):
             return []
         try:
             doc = await self.fetch(url)
-            return list(detail(doc, url, owner(url), city, external_id))
+            return list(detail(doc, url, owner(url), city, external_id, self.config.keywords))
         except (ValueError, AttributeError, TypeError, FetchError) as exc:
             self.warn(getattr(exc, "code", "detail_invalid"), required)
             return []
@@ -143,6 +144,21 @@ class Adapter(ABC):
         try:
             async with asyncio.timeout(120):
                 await self.collect()
+                if not self.result.reason and (self.result.events or self.valid_empty):
+                    seen = {item.ref for item in self.result.events}
+                    for item in self.recheck[:4]:
+                        if (
+                            item.ref not in seen
+                            and item.seller_url
+                            and owner(item.ref) == self.source
+                        ):
+                            rows = await self.details(item.ref, item.city, item.external_id)
+                            self.add(
+                                x
+                                for x in rows
+                                if x.date == item.date
+                                or x.status in ("cancelled", "postponed", "rescheduled")
+                            )
         except TimeoutError:
             self.warn("timeout", True)
         except FetchError as exc:

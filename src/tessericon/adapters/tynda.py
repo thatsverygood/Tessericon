@@ -51,7 +51,9 @@ class Tynda(Adapter):
                     and not local(label)
                 ):
                     continue
-                if url in (self.directory, self.url) or not (local(current) or local(label)):
+                if url in (self.directory, self.url) or not (
+                    local(el.get("data-city")) or local(current) or local(label)
+                ):
                     continue
                 title = txt(el.select_one(".t993__btn-text-title")) or label
                 date_text = txt(el.select_one(".t993__btn-text-descr")) or label
@@ -63,7 +65,9 @@ class Tynda(Adapter):
                 page = await self.fetch(url, optional=True)
                 seller = url if owner(url) != self.source else None
                 if page:
-                    rows = list(detail(page, url, self.source, "Chișinău"))
+                    rows = list(
+                        detail(page, url, self.source, "Chișinău", keywords=self.config.keywords)
+                    )
                     for a in page.select("a[href]"):
                         target = public_url(a["href"], url)
                         if (

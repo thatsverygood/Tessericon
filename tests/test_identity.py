@@ -118,3 +118,44 @@ def test_ambiguity(cfg):
     s = cycle(cfg, [show(time="17:00"), show(time="20:00"), show("fest", time=None)])
     assert len(s.events) == 2
     assert next(iter(s.candidates.values())).reason == "ambiguous"
+
+
+def test_early_then_link(cfg):
+    initial = ack(cycle(cfg))
+    page = "https://tyndamusic.com/zimmer"
+    early = show("tynda", date=None, time=None, url=page, seller_url=None, future_confirmed=True)
+    new = cycle(cfg, [early], initial, 3)
+    assert new.outbox[0].kind == "new"
+    later = show("tynda", url=page, seller_url="https://iticket.md/event/zimmer")
+    updated = cycle(cfg, [later, show()], ack(new, 3), 6)
+    assert len(updated.events) == 1
+    assert updated.outbox[0].kind == "update"
+    assert "Link nou" in updated.outbox[0].text
+
+
+def test_filter_change(cfg):
+    cfg.mode = "all_concerts"
+    initial = ack(cycle(cfg, [show(title="Un concert")]))
+    cfg.mode = "watchlist"
+    filtered = cycle(cfg, [show(title="Un concert")], initial, 3)
+    assert not next(iter(filtered.events.values())).tracked
+    assert not filtered.outbox
+
+
+def test_same_id_after_slug_change(cfg):
+    s = ack(cycle(cfg, [show("mticket", external_id="57")]))
+    updated = cycle(
+        cfg,
+        [
+            show(
+                "mticket",
+                url="https://mticket.md/ro/new-slug-57.html",
+                external_id="57",
+                time="20:00",
+            )
+        ],
+        s,
+        3,
+    )
+    assert list(s.events) == list(updated.events)
+    assert [x.kind for x in updated.outbox] == ["rescheduled"]

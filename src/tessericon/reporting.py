@@ -24,7 +24,7 @@ def report(batch, state, cfg):
         [
             "",
             f"Inventar · {len(state.events)} reprezentații, {sum(e.tracked for e in state.events.values())} urmărite, "
-            f"{len(state.candidates)} de verificat, {len(state.outbox)} notificări în coadă.",
+            f"{len(state.candidates)} de verificat. Notificări în coadă · {len(state.outbox)}.",
         ]
     )
     print("\n".join(lines))

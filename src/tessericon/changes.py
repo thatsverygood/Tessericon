@@ -28,7 +28,18 @@ def merge(key, old, current, complete, at):
             getattr(old, name, None),
         )
     facts["city"] = "Chișinău"
+    # Keep confirmed information when a rotating detail check only sees the list card.
     if old:
+        for index, x in enumerate(fresh):
+            before = next(
+                (o for o in old.observations if o.source == x.source and o.ref == x.ref), None
+            )
+            if before:
+                x = x.model_copy()
+                for field in ("artist", "organizer", "program", "venue", "price"):
+                    if not getattr(x, field):
+                        setattr(x, field, getattr(before, field))
+                fresh[index] = x
         obj = old.model_copy(deep=True)
     else:
         obj = Event(**facts, observations=fresh, first_seen_at=at, last_changed_at=at)

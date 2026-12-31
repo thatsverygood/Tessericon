@@ -84,10 +84,12 @@ def update(state, batch, cfg, first):
         unknown = sum(
             any(x.missing_complete_scans >= 3 for x in e.observations)
             for e in state.events.values()
-            if e.tracked
+            if e.tracked and (not e.date or e.date >= now.astimezone(ZONE).date())
         )
         if state.candidates or unknown:
-            lines.append(f"De verificat · {len(state.candidates)} anunțuri, {unknown} dispariții")
+            lines.append(
+                f"Anunțuri de verificat · {len(state.candidates)} · Dispariții · {unknown}"
+            )
         queue(
             state,
             Notice(kind=kind, key="summary", notice_id=f"{kind}:{slot}", text="\n".join(lines)),

@@ -34,7 +34,7 @@ Programarea `0 */3 * * *` folosește UTC. Orele concertelor și pragul rezumatul
 
 ## Cum funcționează
 
-[Adaptoarele](src/tessericon/adapters) citesc paginile publice prin HTTP, microdate, JSON-LD, sitemap și date incluse în HTML. Chromium este rezervat paginării dinamice și situațiilor în care HTML-ul este incomplet. Cererile respectă limite de timp și de frecvență. Un refuz, un CAPTCHA sau un catalog deteriorat sunt semnalate. Acoperirea este limitată de paginile accesibile, datele publicate și bugetul de colectare. LiveTickets a răspuns cu 403 la proba HTTP locală.
+[Adaptoarele](src/tessericon/adapters) citesc paginile publice prin HTTP, microdate, JSON-LD, sitemap și date incluse în HTML. Chromium este rezervat paginării dinamice și situațiilor în care HTML-ul este incomplet. Cererile respectă limite de timp și de frecvență. Un refuz, un CAPTCHA sau un catalog deteriorat sunt semnalate. Acoperirea este limitată de paginile accesibile, datele publicate și bugetul de colectare. La verificarea inițială pe GitHub Actions, LiveTickets și Mticket au răspuns cu HTTP 403. Mticket a fost accesibil local. Un cod 403 oprește cererile pe domeniul respectiv până la următorul ciclu. Nu încercăm să ocolim protecția.
 
 `ok` și `empty_valid` sunt verificări reușite. `partial` indică o acoperire incompletă, `failed` o verificare nereușită. După trei eșecuri consecutive se trimite cel mult o alertă pe sursă în 24 de ore. O sursă dezactivată nu intră în calcul. Sumarul Actions prezintă rezultatele individuale inclusiv când jobul general reușește.
 

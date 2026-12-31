@@ -5,12 +5,17 @@ from datetime import UTC, datetime
 from .adapters import REGISTRY
 from .adapters.base import Fixtures
 from .browser import Browser
+from .config import ZONE
 from .http import Client
 from .models import Batch, SourceResult
 
 
 async def collect(cfg, state, source="all", fixtures=False, browser=True, at=None):
-    at = at or datetime.now(UTC).replace(microsecond=0)
+    at = at or (
+        datetime(2027, 1, 1, 12, tzinfo=UTC)
+        if fixtures
+        else datetime.now(UTC).replace(microsecond=0)
+    )
     gate = asyncio.Semaphore(3)
     renderer = Browser(browser and not fixtures)
 
@@ -24,6 +29,13 @@ async def collect(cfg, state, source="all", fixtures=False, browser=True, at=Non
                     o.url for e in state.events.values() for o in e.observations if o.source == name
                 ]
                 obj = REGISTRY[name](client, renderer, cfg, state.cursors.get(name, 0), at, known)
+                obj.recheck = [
+                    o
+                    for e in state.events.values()
+                    if e.tracked and (not e.date or e.date >= at.astimezone(ZONE).date())
+                    for o in e.observations
+                    if o.source == name and o.missing_complete_scans == 2
+                ]
                 result = await obj.run()
             except Exception:
                 result = SourceResult(source=name, result="failed", reason="adapter_error")
@@ -41,7 +53,6 @@ def reconcile(state, batch, cfg):
     from hashlib import sha256
 
     from . import changes, health
-    from .config import ZONE
     from .filters import eligible, in_scope
     from .identity import group
     from .models import Candidate
@@ -77,7 +88,7 @@ def reconcile(state, batch, cfg):
         candidate = state.candidates.get(key)
         if not candidate:
             state.candidates[key] = Candidate(item=item, reason=reason, since=at)
-        elif candidate.checks < 3:
+        elif reason == "ambiguous" and candidate.checks < 3:
             candidate.checks += 1
 
     for r in batch.results:
@@ -126,7 +137,7 @@ def reconcile(state, batch, cfg):
     for key, rows in groups.items():
         old = state.events.get(key)
         e = changes.merge(key, old, rows, complete, at)
-        e.tracked = eligible(e.observations, cfg, bool(old and old.tracked))
+        e.tracked = eligible(e.observations, cfg, bool(old and old.tracked and not new_rules))
         if old and e != old:
             e.revision += 1
             e.last_changed_at = at
@@ -152,7 +163,7 @@ def reconcile(state, batch, cfg):
                 if x.source in complete:
                     x.missing_complete_scans = min(3, x.missing_complete_scans + 1)
             if new_rules:
-                e.tracked = eligible(e.observations, cfg, e.tracked)
+                e.tracked = eligible(e.observations, cfg)
         if not e.tracked:
             state.outbox = [n for n in state.outbox if n.key != key]
         if (
