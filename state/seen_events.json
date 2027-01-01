@@ -27,6 +27,39 @@
       "reason": "date",
       "since": "2026-12-31T00:41:49Z"
     },
+    "73abc6faa84545b575e4": {
+      "checks": 1,
+      "item": {
+        "artist": null,
+        "availability": "available",
+        "city": "Chișinău",
+        "concert": true,
+        "date": "2027-02-05",
+        "external_id": null,
+        "future_confirmed": false,
+        "missing_complete_scans": 0,
+        "organizer": null,
+        "price": {
+          "category": "standard",
+          "currency": "MDL",
+          "fees": "unknown",
+          "kind": "range",
+          "max_minor": 90000,
+          "min_minor": 40000
+        },
+        "program": null,
+        "seller_url": "https://iticket.md/event/the-four-italian-tenors",
+        "session_id": null,
+        "source": "iticket",
+        "status": "scheduled",
+        "time": "19:00",
+        "title": "The Four Italian Tenors",
+        "url": "https://iticket.md/event/the-four-italian-tenors",
+        "venue": "Palatul Național \"Nicolae Sulac\""
+      },
+      "reason": "ambiguous",
+      "since": "2027-01-01T19:15:00Z"
+    },
     "7fc22872284928a69523": {
       "checks": 1,
       "item": {
@@ -60,14 +93,14 @@
       "reason": "location",
       "since": "2026-12-31T00:41:49Z"
     },
-    "fde4daff031db38a4357": {
+    "85d81a614559697f210b": {
       "checks": 1,
       "item": {
         "artist": null,
         "availability": "available",
         "city": null,
         "concert": true,
-        "date": "2027-05-29",
+        "date": "2027-02-13",
         "external_id": null,
         "future_confirmed": false,
         "missing_complete_scans": 0,
@@ -76,26 +109,125 @@
           "category": "standard",
           "currency": "MDL",
           "fees": "unknown",
-          "kind": "from",
-          "max_minor": null,
-          "min_minor": 34900
+          "kind": "range",
+          "max_minor": 50000,
+          "min_minor": 30000
         },
         "program": null,
-        "seller_url": "https://iticket.md/event/kaleidoscop",
+        "seller_url": "https://iticket.md/event/vali-boghean-la-soroca",
         "session_id": null,
         "source": "iticket",
         "status": "scheduled",
         "time": "17:00",
-        "title": "KALEIDOSCOP",
-        "url": "https://iticket.md/event/kaleidoscop",
-        "venue": "Gradina Botanică"
+        "title": "Vali Boghean la Soroca",
+        "url": "https://iticket.md/event/vali-boghean-la-soroca",
+        "venue": "Palatul de Cultură din Soroca"
       },
       "reason": "location",
-      "since": "2027-01-01T10:29:38Z"
+      "since": "2027-01-01T19:15:00Z"
+    },
+    "8f9ed594a6119551f787": {
+      "checks": 1,
+      "item": {
+        "artist": null,
+        "availability": "available",
+        "city": "Chișinău",
+        "concert": true,
+        "date": "2027-02-03",
+        "external_id": null,
+        "future_confirmed": false,
+        "missing_complete_scans": 0,
+        "organizer": null,
+        "price": {
+          "category": "standard",
+          "currency": "MDL",
+          "fees": "unknown",
+          "kind": "range",
+          "max_minor": 100000,
+          "min_minor": 45000
+        },
+        "program": null,
+        "seller_url": "https://iticket.md/event/orchestra-moldovlaska-la-nunta-anului",
+        "session_id": null,
+        "source": "iticket",
+        "status": "scheduled",
+        "time": "19:00",
+        "title": "Orchestra Moldovlaska la „Nunta Anului”",
+        "url": "https://iticket.md/event/orchestra-moldovlaska-la-nunta-anului",
+        "venue": "Palatul Național \"Nicolae Sulac\""
+      },
+      "reason": "ambiguous",
+      "since": "2027-01-01T19:15:00Z"
+    },
+    "c84f2a47a9d7d0009682": {
+      "checks": 1,
+      "item": {
+        "artist": null,
+        "availability": "available",
+        "city": "Chișinău",
+        "concert": true,
+        "date": "2027-01-21",
+        "external_id": null,
+        "future_confirmed": false,
+        "missing_complete_scans": 0,
+        "organizer": null,
+        "price": {
+          "category": "standard",
+          "currency": "MDL",
+          "fees": "unknown",
+          "kind": "range",
+          "max_minor": 55000,
+          "min_minor": 25000
+        },
+        "program": null,
+        "seller_url": "https://iticket.md/event/spargatorul-de-nuci",
+        "session_id": null,
+        "source": "iticket",
+        "status": "scheduled",
+        "time": "18:30",
+        "title": "SPĂRGĂTORUL DE NUCI",
+        "url": "https://iticket.md/event/spargatorul-de-nuci",
+        "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
+      },
+      "reason": "ambiguous",
+      "since": "2027-01-01T19:15:00Z"
+    },
+    "d33df72ad08c9b0d59eb": {
+      "checks": 1,
+      "item": {
+        "artist": null,
+        "availability": "available",
+        "city": "Chișinău",
+        "concert": true,
+        "date": "2027-01-29",
+        "external_id": null,
+        "future_confirmed": false,
+        "missing_complete_scans": 0,
+        "organizer": null,
+        "price": {
+          "category": "standard",
+          "currency": "MDL",
+          "fees": "unknown",
+          "kind": "range",
+          "max_minor": 150000,
+          "min_minor": 40000
+        },
+        "program": null,
+        "seller_url": "https://iticket.md/event/sukhishvili",
+        "session_id": null,
+        "source": "iticket",
+        "status": "scheduled",
+        "time": "19:30",
+        "title": "Sukhishvili",
+        "url": "https://iticket.md/event/sukhishvili",
+        "venue": "Palatul Național \"Nicolae Sulac\""
+      },
+      "reason": "ambiguous",
+      "since": "2027-01-01T19:15:00Z"
     }
   },
   "cursors": {
-    "iticket": 30
+    "iticket": 10
   },
   "delivery_receipts": {
     "61364cd76e674c8998632253f25fe73a:2:new": {
@@ -154,7 +286,7 @@
           "date": "2027-01-21",
           "external_id": null,
           "future_confirmed": false,
-          "missing_complete_scans": 0,
+          "missing_complete_scans": 1,
           "organizer": null,
           "price": {
             "category": "standard",
@@ -213,7 +345,7 @@
           "date": "2027-02-13",
           "external_id": null,
           "future_confirmed": false,
-          "missing_complete_scans": 0,
+          "missing_complete_scans": 1,
           "organizer": "Dragos",
           "price": {
             "category": "standard",
@@ -261,7 +393,7 @@
       "conflict": false,
       "date": "2027-02-28",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -290,7 +422,7 @@
           "time": "16:00",
           "title": "Firicel de Busuioc – Muzică Ușoară",
           "url": "https://iticket.md/event/firicel-de-busuioc-muzica-usoara",
-          "venue": "Arena Chișinău"
+          "venue": "Arena Chisinau"
         }
       ],
       "organizer": "BusuiocTV",
@@ -304,14 +436,14 @@
         "min_minor": 30000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "16:00",
       "title": "Firicel de Busuioc – Muzică Ușoară",
       "tracked": false,
       "url": "https://iticket.md/event/firicel-de-busuioc-muzica-usoara",
-      "venue": "Arena Chișinău"
+      "venue": "Arena Chisinau"
     },
     "13dd22fef08a4868a0ab2e0288cadb01": {
       "availability": "available",
@@ -320,7 +452,7 @@
       "conflict": false,
       "date": "2027-01-16",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -349,7 +481,7 @@
           "time": "11:00",
           "title": "Povestea lui Moș Crăciun - Spectacol Tematic Interactiv pentru Copii | 16 IANUARIE 2027 | 11-00",
           "url": "https://iticket.md/event/povestea-lui-mos-craciun-spectacol-tematic-interactiv-pentru-copii-16-ianuarie-2027-11-00",
-          "venue": "“Planeta Clounella” Teatrul Independent pentru Copii si Tineret"
+          "venue": "“Planeta Clounella” - Teatrul Independent pentru Copii si Tineret"
         }
       ],
       "organizer": "clounella",
@@ -363,14 +495,14 @@
         "min_minor": 21000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "11:00",
       "title": "Povestea lui Moș Crăciun - Spectacol Tematic Interactiv pentru Copii | 16 IANUARIE 2027 | 11-00",
       "tracked": false,
       "url": "https://iticket.md/event/povestea-lui-mos-craciun-spectacol-tematic-interactiv-pentru-copii-16-ianuarie-2027-11-00",
-      "venue": "“Planeta Clounella” Teatrul Independent pentru Copii si Tineret"
+      "venue": "“Planeta Clounella” - Teatrul Independent pentru Copii si Tineret"
     },
     "14cf6358e0c94019b840555fcd52c54d": {
       "availability": "available",
@@ -497,7 +629,7 @@
       "conflict": false,
       "date": "2027-05-21",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -526,7 +658,7 @@
           "time": "19:00",
           "title": "KOVACS LA CHIȘINĂU",
           "url": "https://iticket.md/event/kovacs-la-chisinau",
-          "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
+          "venue": "\"Maria Biesu\" National Opera"
         }
       ],
       "organizer": "art-event",
@@ -541,8 +673,8 @@
         "max_minor": 170000,
         "min_minor": 50000
       },
-      "proposed_change": "2027-05-21|19:00|opera",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "19:00",
@@ -617,7 +749,7 @@
       "conflict": false,
       "date": "2027-01-16",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -646,7 +778,7 @@
           "time": "18:00",
           "title": "Carmen.TV",
           "url": "https://iticket.md/event/carmentv",
-          "venue": "\"Maria Biesu\" National Opera"
+          "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
         }
       ],
       "organizer": "Dracula",
@@ -661,8 +793,8 @@
         "max_minor": 90000,
         "min_minor": 30000
       },
-      "proposed_change": "2027-01-16|18:00|maria biesu national opera",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
@@ -678,7 +810,7 @@
       "conflict": false,
       "date": "2027-01-17",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -707,7 +839,7 @@
           "time": "11:00",
           "title": "PREMIERĂ! MAGIA LUI MOȘ CRĂCIUN - Spectacol Tematic de Iarnă Interactiv pentru Copii | 17 IANUARIE 2027 | 11-00",
           "url": "https://iticket.md/event/premiera-magia-lui-mos-craciun-spectacol-tematic-de-iarna-interactiv-pentru-copii-17-ianuarie-2027-11-00",
-          "venue": "“Planeta Clounella” Teatrul Independent pentru Copii si Tineret"
+          "venue": "“Planeta Clounella” - Teatrul Independent pentru Copii si Tineret"
         }
       ],
       "organizer": "clounella",
@@ -721,14 +853,14 @@
         "min_minor": 21000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "11:00",
       "title": "PREMIERĂ! MAGIA LUI MOȘ CRĂCIUN - Spectacol Tematic de Iarnă Interactiv pentru Copii | 17 IANUARIE 2027 | 11-00",
       "tracked": false,
       "url": "https://iticket.md/event/premiera-magia-lui-mos-craciun-spectacol-tematic-de-iarna-interactiv-pentru-copii-17-ianuarie-2027-11-00",
-      "venue": "“Planeta Clounella” Teatrul Independent pentru Copii si Tineret"
+      "venue": "“Planeta Clounella” - Teatrul Independent pentru Copii si Tineret"
     },
     "2e69aa2fa9f84e06931ed7050e04451d": {
       "availability": "available",
@@ -796,7 +928,7 @@
       "conflict": false,
       "date": "2027-03-27",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -825,7 +957,7 @@
           "time": "18:00",
           "title": "UNIREA CEA MARE - de Eugen DOGA",
           "url": "https://iticket.md/event/unirea-cea-mare-de-eugen-doga",
-          "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
+          "venue": "\"Maria Biesu\" National Opera"
         }
       ],
       "organizer": "iTicket",
@@ -840,8 +972,8 @@
         "max_minor": 99000,
         "min_minor": 49000
       },
-      "proposed_change": "2027-03-27|18:00|opera",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
@@ -857,7 +989,7 @@
       "conflict": false,
       "date": "2027-02-13",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T01:45:19Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -886,7 +1018,7 @@
           "time": "18:00",
           "title": "Aurel Chirtoacă - Pasiune",
           "url": "https://iticket.md/event/aurel-chirtoaca-pasiune",
-          "venue": "\"Eugène Ionesco\" National Theater"
+          "venue": "Teatrul Național \"Eugène Ionesco\""
         }
       ],
       "organizer": "Aurel Chirtoaca",
@@ -901,8 +1033,8 @@
         "max_minor": 60000,
         "min_minor": 25000
       },
-      "proposed_change": "2027-02-13|18:00|eugene ionesco national theater",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
@@ -979,7 +1111,7 @@
       "conflict": false,
       "date": "2027-01-17",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -1008,7 +1140,7 @@
           "time": "17:00",
           "title": "RECITAL VOCAL",
           "url": "https://iticket.md/event/recital-vocal-Dgw",
-          "venue": "Organ Hall"
+          "venue": "Sala cu Orgă"
         }
       ],
       "organizer": "Sala cu Orga",
@@ -1022,14 +1154,14 @@
         "min_minor": 15000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "17:00",
       "title": "RECITAL VOCAL",
       "tracked": false,
       "url": "https://iticket.md/event/recital-vocal-Dgw",
-      "venue": "Organ Hall"
+      "venue": "Sala cu Orgă"
     },
     "4ed8ca4c5225440697e3fe4ba58e61a5": {
       "availability": "available",
@@ -1049,7 +1181,7 @@
           "date": "2027-01-29",
           "external_id": null,
           "future_confirmed": false,
-          "missing_complete_scans": 0,
+          "missing_complete_scans": 1,
           "organizer": "Dragos",
           "price": {
             "category": "standard",
@@ -1156,7 +1288,7 @@
       "conflict": false,
       "date": "2026-12-31",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2026-12-31T19:14:52Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -1167,7 +1299,7 @@
           "date": "2026-12-31",
           "external_id": null,
           "future_confirmed": false,
-          "missing_complete_scans": 1,
+          "missing_complete_scans": 0,
           "organizer": "Bisconcert",
           "price": {
             "category": "standard",
@@ -1199,7 +1331,7 @@
         "min_minor": 60000
       },
       "proposed_change": null,
-      "revision": 2,
+      "revision": 3,
       "source": "iticket",
       "status": "scheduled",
       "time": "22:00",
@@ -1274,7 +1406,7 @@
       "conflict": false,
       "date": "2027-04-03",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -1303,7 +1435,7 @@
           "time": "18:00",
           "title": "3 SUD EST 30 de ani Turneu Anivesar | 3 Aprilie",
           "url": "https://iticket.md/event/3-sud-est-30-de-ani-turneu-anivesar-3-aprilie",
-          "venue": "Palatul Național \"Nicolae Sulac\""
+          "venue": "\"Nicolae Sulac\" National Palace"
         }
       ],
       "organizer": "Dragos",
@@ -1318,8 +1450,8 @@
         "max_minor": 85000,
         "min_minor": 42000
       },
-      "proposed_change": "2027-04-03|18:00|sulac",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
@@ -1335,7 +1467,7 @@
       "conflict": false,
       "date": "2027-02-21",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": 2,
       "observations": [
         {
@@ -1364,7 +1496,7 @@
           "time": "18:00",
           "title": "Muzică din Filme Oscar 3.0",
           "url": "https://iticket.md/event/muzica-din-filme-oscar-30",
-          "venue": "Palatul Național \"Nicolae Sulac\""
+          "venue": "\"Nicolae Sulac\" National Palace"
         }
       ],
       "organizer": "MNYO",
@@ -1379,8 +1511,8 @@
         "max_minor": 80000,
         "min_minor": 30000
       },
-      "proposed_change": "2027-02-21|18:00|sulac",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
@@ -1396,7 +1528,7 @@
       "conflict": false,
       "date": "2027-04-02",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -1425,7 +1557,7 @@
           "time": "19:00",
           "title": "3 SUD EST 30 de ani Turneu Anivesar | 2 Aprilie",
           "url": "https://iticket.md/event/3-sud-est-30-de-ani-turneu-anivesar-2-aprilie",
-          "venue": "Palatul Național \"Nicolae Sulac\""
+          "venue": "\"Nicolae Sulac\" National Palace"
         }
       ],
       "organizer": "Dragos",
@@ -1440,8 +1572,8 @@
         "max_minor": 85000,
         "min_minor": 42000
       },
-      "proposed_change": "2027-04-02|19:00|sulac",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "19:00",
@@ -1468,7 +1600,7 @@
           "date": "2027-02-03",
           "external_id": null,
           "future_confirmed": false,
-          "missing_complete_scans": 0,
+          "missing_complete_scans": 1,
           "organizer": null,
           "price": {
             "category": "standard",
@@ -1634,7 +1766,7 @@
       "conflict": false,
       "date": "2027-05-29",
       "first_seen_at": "2026-12-31T00:54:00Z",
-      "last_changed_at": "2027-01-01T01:45:19Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -1645,7 +1777,7 @@
           "date": "2027-05-29",
           "external_id": null,
           "future_confirmed": false,
-          "missing_complete_scans": 1,
+          "missing_complete_scans": 0,
           "organizer": "iTicket",
           "price": {
             "category": "standard",
@@ -1677,7 +1809,7 @@
         "min_minor": 34900
       },
       "proposed_change": null,
-      "revision": 3,
+      "revision": 4,
       "source": "iticket",
       "status": "scheduled",
       "time": "17:00",
@@ -1752,7 +1884,7 @@
       "conflict": false,
       "date": "2027-01-27",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T01:45:19Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -1781,7 +1913,7 @@
           "time": "18:00",
           "title": "DE ZIUA LUI MOZART",
           "url": "https://iticket.md/event/de-ziua-lui-mozart-d3I",
-          "venue": "Organ Hall"
+          "venue": "Sala cu Orgă"
         }
       ],
       "organizer": "Sala cu Orga",
@@ -1795,14 +1927,14 @@
         "min_minor": 15000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
       "title": "DE ZIUA LUI MOZART",
       "tracked": false,
       "url": "https://iticket.md/event/de-ziua-lui-mozart-d3I",
-      "venue": "Organ Hall"
+      "venue": "Sala cu Orgă"
     },
     "75157b27e88f404bba21527ab6523729": {
       "availability": "available",
@@ -1915,7 +2047,7 @@
       "conflict": false,
       "date": "2027-02-14",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T01:45:19Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -1944,7 +2076,7 @@
           "time": "17:00",
           "title": "THE MOTANS - GRAND CONCERT 2027",
           "url": "https://iticket.md/event/the-motans-grand-concert-2027",
-          "venue": "Arena Chisinau"
+          "venue": "Arena Chișinău"
         }
       ],
       "organizer": "themotans",
@@ -1958,14 +2090,14 @@
         "min_minor": 46000
       },
       "proposed_change": null,
-      "revision": 4,
+      "revision": 5,
       "source": "iticket",
       "status": "scheduled",
       "time": "17:00",
       "title": "THE MOTANS - GRAND CONCERT 2027",
       "tracked": false,
       "url": "https://iticket.md/event/the-motans-grand-concert-2027",
-      "venue": "Arena Chisinau"
+      "venue": "Arena Chișinău"
     },
     "7d1148b42872444d97d81ccfc294d43f": {
       "availability": "available",
@@ -1974,7 +2106,7 @@
       "conflict": false,
       "date": "2027-01-17",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -2003,7 +2135,7 @@
           "time": "18:00",
           "title": "Vals Vienez",
           "url": "https://iticket.md/event/vals-vienez",
-          "venue": "\"Maria Biesu\" National Opera"
+          "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
         }
       ],
       "organizer": "Dracula",
@@ -2018,8 +2150,8 @@
         "max_minor": 90000,
         "min_minor": 30000
       },
-      "proposed_change": "2027-01-17|18:00|maria biesu national opera",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
@@ -2035,7 +2167,7 @@
       "conflict": false,
       "date": "2027-02-28",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -2064,7 +2196,7 @@
           "time": "12:00",
           "title": "Firicel de Busuioc – Muzică Populară",
           "url": "https://iticket.md/event/firicel-de-busuioc-muzica-populara",
-          "venue": "Arena Chișinău"
+          "venue": "Arena Chisinau"
         }
       ],
       "organizer": "BusuiocTV",
@@ -2078,14 +2210,14 @@
         "min_minor": 30000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "12:00",
       "title": "Firicel de Busuioc – Muzică Populară",
       "tracked": false,
       "url": "https://iticket.md/event/firicel-de-busuioc-muzica-populara",
-      "venue": "Arena Chișinău"
+      "venue": "Arena Chisinau"
     },
     "84598f6f39a84a969979eda63c548788": {
       "availability": "available",
@@ -2094,7 +2226,7 @@
       "conflict": false,
       "date": "2027-01-31",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T01:45:19Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -2123,7 +2255,7 @@
           "time": "17:00",
           "title": "DON GIOVANNI – Wolfgang Amadeus Mozart",
           "url": "https://iticket.md/event/don-giovanni-wolfgang-amadeus-mozart",
-          "venue": "\"Maria Biesu\" National Opera"
+          "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
         }
       ],
       "organizer": "Teatrul National de Opera si Balet",
@@ -2138,8 +2270,8 @@
         "max_minor": 50000,
         "min_minor": 20000
       },
-      "proposed_change": "2027-01-31|17:00|maria biesu national opera",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "17:00",
@@ -2155,7 +2287,7 @@
       "conflict": false,
       "date": "2027-02-27",
       "first_seen_at": "2026-12-31T19:14:52Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -2184,7 +2316,7 @@
           "time": "19:00",
           "title": "Spectacolul de balet DRACULA 27.02.2027",
           "url": "https://iticket.md/event/spectacolul-de-balet-dracula-27022027",
-          "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
+          "venue": "\"Maria Biesu\" National Opera"
         }
       ],
       "organizer": "Dracula",
@@ -2199,8 +2331,8 @@
         "max_minor": 80000,
         "min_minor": 20000
       },
-      "proposed_change": null,
-      "revision": 2,
+      "proposed_change": "2027-02-27|19:00|maria biesu national opera",
+      "revision": 3,
       "source": "iticket",
       "status": "scheduled",
       "time": "19:00",
@@ -2277,7 +2409,7 @@
       "conflict": false,
       "date": "2027-03-26",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -2306,7 +2438,7 @@
           "time": "20:00",
           "title": "AKORD XX. THE HITS",
           "url": "https://iticket.md/event/akord-xx-the-hits",
-          "venue": "Arena Chișinău"
+          "venue": "Arena Chisinau"
         }
       ],
       "organizer": "Akord",
@@ -2320,14 +2452,14 @@
         "min_minor": 40000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "20:00",
       "title": "AKORD XX. THE HITS",
       "tracked": false,
       "url": "https://iticket.md/event/akord-xx-the-hits",
-      "venue": "Arena Chișinău"
+      "venue": "Arena Chisinau"
     },
     "94453156ec074eab87381a5f70cb6c59": {
       "availability": "available",
@@ -2465,7 +2597,7 @@
           "date": "2027-01-22",
           "external_id": null,
           "future_confirmed": false,
-          "missing_complete_scans": 0,
+          "missing_complete_scans": 1,
           "organizer": null,
           "price": {
             "category": "standard",
@@ -2633,7 +2765,7 @@
       "conflict": false,
       "date": "2027-02-24",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -2662,7 +2794,7 @@
           "time": "19:30",
           "title": "The Las Vegas Show",
           "url": "https://iticket.md/event/the-las-vegas-show",
-          "venue": "Arena Chișinău"
+          "venue": "Arena Chisinau"
         }
       ],
       "organizer": "Dragos",
@@ -2676,14 +2808,14 @@
         "min_minor": 70000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "19:30",
       "title": "The Las Vegas Show",
       "tracked": false,
       "url": "https://iticket.md/event/the-las-vegas-show",
-      "venue": "Arena Chișinău"
+      "venue": "Arena Chisinau"
     },
     "a7d69f325b25474ca7a54e2eb41e75b1": {
       "availability": "available",
@@ -2692,7 +2824,7 @@
       "conflict": false,
       "date": "2027-03-08",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -2721,7 +2853,7 @@
           "time": "19:00",
           "title": "ORIGINAL ENIGMA VOICES SHOW– Chapter 2",
           "url": "https://iticket.md/event/original-enigma-voices-show-chapter-2",
-          "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
+          "venue": "\"Maria Biesu\" National Opera"
         }
       ],
       "organizer": "iTicket",
@@ -2736,8 +2868,8 @@
         "max_minor": 109000,
         "min_minor": 69000
       },
-      "proposed_change": "2027-03-08|19:00|opera",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "19:00",
@@ -2753,7 +2885,7 @@
       "conflict": false,
       "date": "2027-01-23",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T01:45:19Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -2782,7 +2914,7 @@
           "time": "18:00",
           "title": "The Michael Jackson Tribute Show",
           "url": "https://iticket.md/event/michael",
-          "venue": "\"Maria Biesu\" National Opera"
+          "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
         }
       ],
       "organizer": "iTicket",
@@ -2797,8 +2929,8 @@
         "max_minor": 107000,
         "min_minor": 53000
       },
-      "proposed_change": "2027-01-23|18:00|maria biesu national opera",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
@@ -2825,7 +2957,7 @@
           "date": "2027-02-05",
           "external_id": null,
           "future_confirmed": false,
-          "missing_complete_scans": 0,
+          "missing_complete_scans": 1,
           "organizer": "art-event",
           "price": {
             "category": "standard",
@@ -2932,7 +3064,7 @@
       "conflict": false,
       "date": "2027-04-22",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -2961,7 +3093,7 @@
           "time": "19:00",
           "title": "FARA FRONTIERE - UN SPECTACOL GRANDIOS LA CHIȘINĂU ARENA",
           "url": "https://iticket.md/event/fara-frontiere-un-spectacol-grandios-la-chisinau-arena",
-          "venue": "Arena Chișinău"
+          "venue": "Arena Chisinau"
         }
       ],
       "organizer": "SARBATOAREA NEAMULUI Romania",
@@ -2975,14 +3107,14 @@
         "min_minor": 30000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "19:00",
       "title": "FARA FRONTIERE - UN SPECTACOL GRANDIOS LA CHIȘINĂU ARENA",
       "tracked": false,
       "url": "https://iticket.md/event/fara-frontiere-un-spectacol-grandios-la-chisinau-arena",
-      "venue": "Arena Chișinău"
+      "venue": "Arena Chisinau"
     },
     "b575b32738bf4b2cae1d7abd9aa1372a": {
       "availability": "available",
@@ -3061,7 +3193,7 @@
           "date": "2027-02-04",
           "external_id": null,
           "future_confirmed": false,
-          "missing_complete_scans": 0,
+          "missing_complete_scans": 1,
           "organizer": null,
           "price": {
             "category": "standard",
@@ -3168,7 +3300,7 @@
       "conflict": false,
       "date": "2027-01-24",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -3218,7 +3350,7 @@
           "time": "18:00",
           "title": "The World of Classical Music",
           "url": "https://iticket.md/event/the-world-of-classical-music",
-          "venue": "Palatul Național \"Nicolae Sulac\""
+          "venue": "\"Nicolae Sulac\" National Palace"
         }
       ],
       "organizer": "BN Team Orchestra",
@@ -3232,7 +3364,7 @@
         "min_minor": 30000
       },
       "proposed_change": null,
-      "revision": 4,
+      "revision": 5,
       "source": "bn_team",
       "status": "scheduled",
       "time": "18:00",
@@ -3849,7 +3981,7 @@
       "conflict": false,
       "date": "2027-01-21",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": 2,
       "observations": [
         {
@@ -3878,7 +4010,7 @@
           "time": "18:00",
           "title": "Concert Simfonic",
           "url": "https://iticket.md/event/concert-simfonic-8vI",
-          "venue": "Palace of the Republic"
+          "venue": "Palatul Republicii"
         }
       ],
       "organizer": "Filarmonica Nationala",
@@ -3893,8 +4025,8 @@
         "max_minor": 20000,
         "min_minor": 10000
       },
-      "proposed_change": "2027-01-21|18:00|palace of the republic",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
@@ -3910,7 +4042,7 @@
       "conflict": false,
       "date": "2026-12-31",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -3939,7 +4071,7 @@
           "time": "11:00",
           "title": "Povestea lui Moș Crăciun - Spectacol Tematic Interactiv pentru Copii | 31 DECEMBRIE 2026 | 11-00",
           "url": "https://iticket.md/event/povestea-lui-mos-craciun-spectacol-tematic-interactiv-pentru-copii-31-decembrie-2026-11-00",
-          "venue": "“Planeta Clounella” - Teatrul Independent pentru Copii si Tineret"
+          "venue": "“Planeta Clounella” Teatrul Independent pentru Copii si Tineret"
         }
       ],
       "organizer": "clounella",
@@ -3953,14 +4085,14 @@
         "min_minor": 21000
       },
       "proposed_change": null,
-      "revision": 4,
+      "revision": 5,
       "source": "iticket",
       "status": "scheduled",
       "time": "11:00",
       "title": "Povestea lui Moș Crăciun - Spectacol Tematic Interactiv pentru Copii | 31 DECEMBRIE 2026 | 11-00",
       "tracked": false,
       "url": "https://iticket.md/event/povestea-lui-mos-craciun-spectacol-tematic-interactiv-pentru-copii-31-decembrie-2026-11-00",
-      "venue": "“Planeta Clounella” - Teatrul Independent pentru Copii si Tineret"
+      "venue": "“Planeta Clounella” Teatrul Independent pentru Copii si Tineret"
     },
     "eb524528b8bd451f850df4cd8c71921b": {
       "availability": "available",
@@ -4205,7 +4337,7 @@
       "conflict": false,
       "date": "2027-03-20",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -4234,7 +4366,7 @@
           "time": "18:00",
           "title": "NOI DOI, O LUME | Serghei & Irina Kovalsky",
           "url": "https://iticket.md/event/noi-doi-o-lume-serghei-irina-kovalsky",
-          "venue": "Teatrul Național de Operă și Balet \"Maria Bieșu\""
+          "venue": "\"Maria Biesu\" National Opera"
         }
       ],
       "organizer": "KOVALSKY",
@@ -4249,8 +4381,8 @@
         "max_minor": 80000,
         "min_minor": 35000
       },
-      "proposed_change": "2027-03-20|18:00|opera",
-      "revision": 5,
+      "proposed_change": null,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "18:00",
@@ -4327,7 +4459,7 @@
       "conflict": false,
       "date": "2027-03-06",
       "first_seen_at": "2026-12-31T00:41:49Z",
-      "last_changed_at": "2027-01-01T10:29:38Z",
+      "last_changed_at": "2027-01-01T19:15:00Z",
       "last_sent_revision": null,
       "observations": [
         {
@@ -4356,7 +4488,35 @@
           "time": "20:00",
           "title": "Electric Spring 2027",
           "url": "https://iticket.md/event/electric-spring-2027",
-          "venue": "Arena Chișinău"
+          "venue": "Arena Chisinau"
+        },
+        {
+          "artist": null,
+          "availability": "unknown",
+          "city": "Chișinău",
+          "concert": true,
+          "date": "2027-03-06",
+          "external_id": "2582",
+          "future_confirmed": false,
+          "missing_complete_scans": 0,
+          "organizer": null,
+          "price": {
+            "category": "standard",
+            "currency": "MDL",
+            "fees": "unknown",
+            "kind": "range",
+            "max_minor": 160000,
+            "min_minor": 60000
+          },
+          "program": null,
+          "seller_url": "https://mticket.md/ro/electric-spring-2582.html",
+          "session_id": null,
+          "source": "mticket",
+          "status": "scheduled",
+          "time": "20:00",
+          "title": "Electric Spring 2027",
+          "url": "https://mticket.md/ro/electric-spring-2582.html",
+          "venue": "Chisinau Arena"
         }
       ],
       "organizer": "Bisconcert",
@@ -4370,14 +4530,14 @@
         "min_minor": 60000
       },
       "proposed_change": null,
-      "revision": 5,
+      "revision": 6,
       "source": "iticket",
       "status": "scheduled",
       "time": "20:00",
       "title": "Electric Spring 2027",
       "tracked": false,
       "url": "https://iticket.md/event/electric-spring-2027",
-      "venue": "Arena Chișinău"
+      "venue": "Arena Chisinau"
     }
   },
   "health": {
@@ -4417,18 +4577,18 @@
       "since": null
     },
     "livetickets": {
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "last_alert_at": "2027-01-01T10:29:38Z",
       "reason": "blocked_403",
       "result": "failed",
       "since": "2026-12-31T00:41:49Z"
     },
     "mticket": {
-      "consecutive_failures": 6,
+      "consecutive_failures": 0,
       "last_alert_at": "2027-01-01T10:29:38Z",
-      "reason": "blocked_403",
-      "result": "failed",
-      "since": "2026-12-31T00:41:49Z"
+      "reason": null,
+      "result": "ok",
+      "since": null
     },
     "tynda": {
       "consecutive_failures": 0,
@@ -4449,6 +4609,7 @@
     "cultural",
     "fest",
     "iticket",
+    "mticket",
     "tynda"
   ],
   "outbox": [],
